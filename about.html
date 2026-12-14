@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+    <div class="container">
+        <section class="prf_card">
+            <div class="prf_info">
+                <span class="prf_info">
+                    <span class="section_tag"  > Обо мне </span>
+                </span>
+                    <h1 id="studentName">Абдулла</h1>
+                    <p id="professorial">Веб Разработчик</p>
+                    <div class="prf_opisanie">
+                        <div class="prf_items">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span id="mycity">Бишкек</span>
+                        </div>
+                        <div class="prf_items">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span id="mysage">18 лет</span>
+                        </div>
+                        <div class="prf_items">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                           <span id="isctuden">Cтудент</span>
+                        </div>
+                </div>
+
+                <p class="prf_text" id="text">Я изучаю веб-разработку и создаю современные веб-сайты. Интересуюсь фронтенд-разработкой, дизайном и новыми технологиями.</p>
+            </div>
+
+                <div class="avatar">
+                    <img src="img/logo.jpeg" alt="#">
+                </div>
+        </section>
+
+
+        <section class="my_stat">
+            <div class="my_header">
+                <h2>Моя Статистика </h2>
+                <span class="header_text">Немного цифр о моём обучении и проектах</span>
+            </div>
+
+            <div class="std_cards">
+                <div class="std_card_1">
+                    <div class="std_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></div>
+                    <div class="std_numder" id="all_prj"></div>
+                    <div class="std_label">Всего проектов <br>(Завершено+новые)</div>
+                </div>
+                <div class="std_card_1">
+                    <div class="std_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                    <div class="std_numder" id="finish_prj"></div>
+                    <div class="std_label">Завершено проектов</div>
+                </div>
+                <div class="std_card_1">
+                    <div class="std_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+                    <div class="std_numder" id="medium_prj"></div>
+                    <div class="std_label">Среднем в месяц</div>
+                </div>
+                <div class="std_card_1">
+                    <div class="std_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+                    <div class="std_numder" id="Mouth"></div>
+                    <div class="std_label">месяцев обучения</div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="information">
+            <h3>Информация обо мне</h3>
+
+            <div class="infor_table">
+                <div class="info_row"><span class="info_key">Имя:</span>       <span class="info_value" id="name"></span></div>
+                <div class="info_row"><span class="info_key">Профессия:</span> <span class="info_value" id="table_professia"></span></div>
+                <div class="info_row"><span class="info_key">Город:</span>     <span class="info_value" id="city"></span></div>
+                <div class="info_row"><span class="info_key">Возраст:</span>   <span class="info_value" id="age"></span></div>
+                <div class="info_row"><span class="info_key">Студент:</span>   <span class="info_value" id="ctudent"></span></div>
+                <div class="info_row"><span class="info_key">Описание:</span>  <span class="info_value" id="opisanya"></span></div>
+            </div>
+        </section>
+
+
+
+
+<!-- ------------------------------7 лаба --------------------------------------------------------------------------------------------------------------------------------------------- -->
+        <div class="lab-section-container">
+
+
+            <section class="lab-block-card">
+                <div class="lab-block-header">
+                    <div class="lab-icon-box bg-blue">📊</div>
+                    <h3>Задание 1. Статус разработчика и проверка возраста</h3>
+                </div>
+                <div class="lab-grid-info">
+                    <div class="lab-info-row"><span class="lab-info-key">Количество проектов:</span><span class="lab-info-val" id="pCountText">5</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Опыт (месяцев):</span><span class="lab-info-val" id="expText">8</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Возраст:</span><span class="lab-info-val" id="ageText">20</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Возрастной статус:</span><span class="lab-info-val" id="ageStatus">---</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Уровень разработчика:</span><span class="lab-info-val" id="devLevel">---</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Статус:</span><span class="lab-info-val" id="juniorStatus">---</span></div>
+                </div>
+            </section>
+
+            <!-- Задание 2 -->
+            <section class="lab-block-card" id="scidki">
+                <div class="lab-block-header">
+                    <div class="lab-icon-box bg-green">🔒</div>
+                    <h3>Задание 2. Доступ и стоимость услуг</h3>
+                </div>
+                <div class="lab-grid-info">
+                    <div class="lab-info-row"><span class="lab-info-key">Статус пользователя:</span><span class="lab-info-val" id="roleText">student</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Регистрация:</span><span class="lab-info-val" id="regText">Да</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Доступ к системе:</span><span class="lab-info-val"><span id="accessStatus" class="badge-success">---</span></span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Расчет цены и скидки:</span><span class="lab-info-val" id="priceInfo">---</span></div>
+                </div>
+            </section>
+
+            <section class="lab-block-card">
+                <div class="lab-block-header">
+                    <div class="lab-icon-box bg-purple">📁</div>
+                    <h3>Задание 3. Категория проекта через switch</h3>
+                </div>
+                <div class="lab-grid-info">
+                    <div class="lab-info-row" style="align-items: center;">
+                        <span class="lab-info-key">Выберите категорию:</span>
+                        <span class="lab-info-val">
+                    <select id="projectType" class="lab-select">
+                        <option value="web">Веб-сайт</option>
+                        <option value="mobile">Мобильное приложение</option>
+                        <option value="game" >Игра</option>
+                        <option value="design">UX/UI дизайн</option>
+                        <option value="other"selected>Другое</option>
+                    </select>
+                </span>
+                    </div>
+                    <div class="lab-info-row"><span class="lab-info-key">Название:</span><span class="lab-info-val" id="categoryName">---</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Описание:</span><span class="lab-info-val" id="categoryDesc">---</span></div>
+                    <div class="lab-info-row"><span class="lab-info-key">Пример проекта:</span><span class="lab-info-val" id="categoryExample">---</span></div>
+                </div>
+            </section>
+
+            <section class="lab-block-card">
+                <div class="lab-block-header">
+                    <div class="lab-icon-box bg-pink">⭐</div>
+                    <h3>Задание 4. Итоговая карточка разработчика</h3>
+                </div>
+                <div class="lab-grid-info">
+                    <div class="lab-info-row">
+                        <span class="lab-info-key">Разработчик:</span>
+                        <span class="lab-info-val" id="sumNameAge">Абдулла, 18 лет (Совершеннолетний)</span>
+                    </div>
+                    <div class="lab-info-row">
+                        <span class="lab-info-key">Опыт и уровень:</span>
+                        <span class="lab-info-val" id="sumDevLevel">5 проектов (Начинающий), 8 мес.</span>
+                    </div>
+                    <div class="lab-info-row">
+                        <span class="lab-info-key" >Категория:</span>
+                        <span class="lab-info-val" id="sumCategory" >Игра</span>
+                    </div>
+                    <div class="lab-info-row">
+                        <span class="lab-info-key">Итоговая стоимость:</span>
+                        <span class="lab-info-val" id="sumPrice">7 000 сом</span>
+                    </div>
+                    <div class="lab-info-row">
+                        <span class="lab-info-key">Статус проекта:</span>
+                        <span class="lab-info-val"><span id="projectStatusText" class="badge-success">Завершён</span></span>
+                    </div>
+                </div>
+            </section>
+
+
+        <section class="my_stat">
+            <div class="back-button-container">
+                <a href="index.html" class="back-button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    На главную
+                </a>
+            </div>
+
+        </section>
+    </div>
+    </div>
+    <script src="js/about.js"></script>
+</body>
+</html>

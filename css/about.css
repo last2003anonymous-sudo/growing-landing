@@ -1,0 +1,443 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    padding: 30px 20px 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Главный контейнер-обертка, ограничивающий максимальную ширину сайта */
+.container {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Отступы между главными блоками сайта */
+}
+
+
+
+.navbar {
+    background-color: #ffffff;
+    padding: 16px 28px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 18px;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+.btn-contact {
+    background-color: #2563eb;
+    color: #ffffff !important;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.btn-contact:hover {
+    background-color: #1d4ed8;
+}
+
+
+
+.prf_card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+
+.prf_info {
+    flex: 1;
+    padding-right: 24px;
+}
+
+.section_tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.prf_info h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.prf_card p {
+    font-size: 18px;
+    color: #2563eb;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.prf_opisanie {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.prf_items {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.prf_text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.avatar {
+    width: 170px;
+    height: 170px;
+    border-radius: 20px;
+    overflow: hidden; /* РЕЖЕТ УГОЛ */
+    flex-shrink: 0;   /* ЗАПРЕЩАЕТ  сжиматься */
+    background-color: #e2e8f0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* РАсятнуть изображение */
+}
+
+
+
+
+/* --- ИЗМЕНЕНО: СТАТИСТИКА ПО ЦЕНТРУ --- */
+.my_stat {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    align-items: center;
+}
+
+.my_header {
+    width: 100%;
+}
+
+.my_header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.header_text {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.std_cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+.std_card_1 {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 24px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.std_icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.std_cards .std_card_1:nth-child(1) .std_icon {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.std_cards .std_card_1:nth-child(2) .std_icon {
+    background-color: #f0fdf4;
+    color: #16a34a;
+}
+
+.std_cards .std_card_1:nth-child(3) .std_icon {
+    background-color: #faf5ff;
+    color: #9333ea;
+}
+
+.std_cards .std_card_1:nth-child(4) .std_icon {
+    background-color: #fefce8;
+    color: #ca8a04;
+}
+
+.std_numder {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+/* Подпись  */
+.std_label {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+
+
+
+.information {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.information h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+.infor_table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info_row {
+    display: flex;
+    font-size: 14px;
+}
+
+.info_key {
+    width: 140px;
+    color: #64748b;
+}
+
+.info_value {
+    color: #1e293b;
+    flex: 1;
+}
+
+
+
+
+.back-button-container {
+    display: flex;
+    justify-content: center;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    color: #1e293b;
+    padding: 12px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: background-color 0.2s;
+}
+
+.back-button:hover {
+    background-color: #f1f5f9;
+}
+
+
+
+@media (max-width: 768px) {
+    .prf_card {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .prf_info {
+        padding-right: 0;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+     .std_cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .prf_opisanie {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+
+/*------------------------------------7лаба----------------------------------------*/
+
+
+
+.lab-section-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.lab-block-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.lab-block-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+ .lab-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.bg-blue { background-color: #eff6ff; color: #2563eb; }
+.bg-green { background-color: #f0fdf4; color: #16a34a; }
+.bg-purple { background-color: #faf5ff; color: #9333ea; }
+.bg-pink { background-color: #fdf2f8; color: #db2777; }
+
+.lab-block-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.lab-grid-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lab-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.lab-info-row:last-child {
+    border-bottom: none;
+}
+
+.lab-info-key {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.lab-info-val {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+ .lab-select {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    background-color: #f8fafc;
+}
+
+ .badge-success {
+    background-color: #f0fdf4;
+    color: #16a34a;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.badge-error {
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
