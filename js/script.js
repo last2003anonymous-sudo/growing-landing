@@ -681,31 +681,37 @@ console.log(theme);
 
 //3 задача
 
+/*
 theme.addEventListener("click", (ev) => {
     console.log('Тип события :', ev.type);
     console.log('Элемент кнопки :',ev.target);
 })
+*/
 
 
 //Задание 04. Переключаем тему
 
+/*
 
 theme.addEventListener("click", () => {
     document.body.classList.toggle("dark-theme");
 
 })
 
+*/
 
 //Задание 05. Иконка и aria-атрибуты
 //classList.contains("...") задает вопрос и возвращает бугинговове значение.
 //Элемент.setAttribute('имяАтрибута', 'значение');
 
+/*
 function UpdateTheme () {
     const isdark = document.body.classList.contains("dark-theme");
     theme.textContent = isdark ?"☀" :"☾";
     theme.setAttribute('aria-label',isdark ? "переключить на светлый экран"
                                                               : "переключить на темную тему");
     theme.setAttribute('aria-pressed',String(isdark));}
+*/
 
 
 theme.addEventListener("click",() =>{
@@ -1481,6 +1487,7 @@ function clearValidationStyles() {
 }
 
 // Задание 07 и 13. Обработчик отправки формы
+/*
 if (contactForm) {
     contactForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -1527,6 +1534,7 @@ if (contactForm) {
         }
     });
 }
+*/
 
 searchProjects()
 console.log("-----------------------------------------");
@@ -1552,6 +1560,351 @@ if (servicesContainer) {
 
         if (nameInput) {
             nameInput.focus({ preventScroll: true });
+        }
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =========================================================================
+// === ЛАБОРАТОРНАЯ РАБОТА № 14 ===
+// =========================================================================
+console.log("=========================================");
+console.log("=== ЛАБОРАТОРНАЯ РАБОТА № 14 ===");
+console.log("=========================================");
+
+function safeParseJSON(raw, fallback) {
+    if (raw === null) return fallback;
+    try {
+        return JSON.parse(raw);
+    } catch {
+        return fallback;
+    }
+}
+
+console.log("-----------------------------------------");
+console.log("--- 01. Работа с JSON ---");
+const jsonProjects = JSON.stringify(projects);
+const restoredProjects = JSON.parse(jsonProjects);
+console.log(typeof jsonProjects, restoredProjects.length);
+
+console.log("-----------------------------------------");
+console.log("--- 03. Сохранение темы ---");
+const themeBtn = document.querySelector(".theme-toggle");
+const THEME_KEY = "theme";
+
+function applyTheme(dark) {
+    document.body.classList.toggle("dark-theme", dark);
+    if (!themeBtn) return;
+    themeBtn.textContent = dark ? "☀" : "☾";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute("aria-label", dark ? "Переключить на светлую тему" : "Переключить на тёмную тему");
+}
+
+applyTheme(localStorage.getItem(THEME_KEY) === "dark");
+
+if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+        const dark = !document.body.classList.contains("dark-theme");
+        applyTheme(dark);
+        localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    });
+}
+
+console.log("-----------------------------------------");
+console.log("--- 04. Сохранение фильтров ---");
+const FILTERS_KEY = "filters";
+const savedFilters = safeParseJSON(localStorage.getItem(FILTERS_KEY), {});
+const validCategories = ["all", "landing", "shop", "app"];
+const validTechs = ["all", "HTML", "CSS", "JavaScript", "React"];
+const validSorts = ["default", "name-asc", "name-desc", "rating-desc", "year-desc"];
+
+if (validCategories.includes(savedFilters.category)) category = savedFilters.category;
+if (validTechs.includes(savedFilters.technology)) technology = savedFilters.technology;
+if (validSorts.includes(savedFilters.sortBy)) sortBy = savedFilters.sortBy;
+
+function saveFilters() {
+    localStorage.setItem(FILTERS_KEY, JSON.stringify({ category, technology, sortBy }));
+}
+
+function syncFilterControls() {
+    categoryButtons.forEach((btn) => {
+        const active = btn.dataset.category === category;
+        btn.classList.toggle("active", active);
+        btn.classList.toggle("is-selected", active);
+    });
+    if (techSelect) techSelect.value = technology;
+    if (sortSelect) sortSelect.value = sortBy;
+}
+
+syncFilterControls();
+
+categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        saveFilters();
+    });
+});
+techSelect?.addEventListener("change", saveFilters);
+sortSelect?.addEventListener("change", saveFilters);
+
+console.log("-----------------------------------------");
+console.log("--- 05. Сохранение черновика ---");
+const DRAFT_KEY = "draft";
+
+function updateMessageCounter() {
+    if (messageInput && messageCounter) {
+        messageCounter.textContent = String(messageInput.value.length);
+    }
+}
+
+if (messageInput) {
+    messageInput.value = localStorage.getItem(DRAFT_KEY) ?? "";
+    updateMessageCounter();
+    messageInput.addEventListener("input", () => {
+        localStorage.setItem(DRAFT_KEY, messageInput.value);
+        updateMessageCounter();
+    });
+}
+
+console.log("-----------------------------------------");
+console.log("--- 06. SessionStorage ---");
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+const visitsEl = document.querySelector("#session-visits");
+if (visitsEl) visitsEl.textContent = `Визитов во вкладке: ${visits}`;
+console.log("Visits in sessionStorage:", visits);
+
+console.log("-----------------------------------------");
+console.log("--- 07–08. Избранное и фильтрация ---");
+const FAVORITES_KEY = "favorites";
+let favorites = safeParseJSON(localStorage.getItem(FAVORITES_KEY), []);
+if (!Array.isArray(favorites)) favorites = [];
+let onlyFavorites = false;
+
+const favFilterBtn = document.querySelector("#favorites-filter");
+const favCountEl = document.querySelector("#favorites-count");
+
+function updateFavoritesCounter() {
+    if (favCountEl) favCountEl.textContent = String(favorites.length);
+}
+
+function toggleFavorite(id) {
+    favorites = favorites.includes(id)
+        ? favorites.filter((item) => item !== id)
+        : [...favorites, id];
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+    updateFavoritesCounter();
+    updateProjects();
+}
+
+function filterFavorites(items) {
+    return onlyFavorites ? items.filter((p) => favorites.includes(p.id)) : items;
+}
+
+const baseCreateProjectCard = createProjectCard;
+createProjectCard = function (project) {
+    const card = baseCreateProjectCard(project);
+    const footer = card.querySelector(".project-card_footer") || card;
+    const isFav = favorites.includes(project.id);
+
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.className = "fav-btn";
+    heart.textContent = isFav ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFav));
+    heart.setAttribute("aria-label", "Избранное");
+    heart.addEventListener("click", () => toggleFavorite(project.id));
+
+    footer.appendChild(heart);
+    return card;
+};
+
+// Переопределяем единый рендер с учётом избранного (до счётчиков и renderProjects)
+updateProjects = function () {
+    const bySearch = searchProjects(projects, query);
+    const byCategory = filterProjects(bySearch, category);
+    const byTech = filterByTechnology(byCategory, technology);
+    const byFav = filterFavorites(byTech);
+    const preparedProjects = sortProjects(byFav, sortBy);
+
+    renderProjects(preparedProjects, limit);
+    updateCounter(preparedProjects.length);
+    updateEmptyState(preparedProjects);
+};
+
+if (favFilterBtn) {
+    favFilterBtn.addEventListener("click", () => {
+        onlyFavorites = !onlyFavorites;
+        limit = 4;
+        favFilterBtn.setAttribute("aria-pressed", String(onlyFavorites));
+        favFilterBtn.classList.toggle("active", onlyFavorites);
+        favFilterBtn.classList.toggle("is-selected", onlyFavorites);
+        updateProjects();
+    });
+}
+
+updateFavoritesCounter();
+updateProjects();
+
+console.log("-----------------------------------------");
+console.log("--- 09–10. Автослайдер и таймер ---");
+const slider = document.querySelector("#reviews .review-card") || document.querySelector(".reviews-slider");
+let intervalId = null;
+
+function startSlider() {
+    if (intervalId !== null) return;
+    intervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+    clearInterval(intervalId);
+    intervalId = null;
+}
+
+if (slider) {
+    slider.addEventListener("mouseenter", stopSlider);
+    slider.addEventListener("mouseleave", startSlider);
+}
+startSlider();
+
+console.log("-----------------------------------------");
+console.log("--- 11. Debounce для поиска ---");
+function debounce(fn, delay = 300) {
+    let timerId;
+    return (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);
+
+if (searchInput) {
+    // Клонируем узел, чтобы снять старый обработчик из 13-й лабы без дублей
+    const freshSearchInput = searchInput.cloneNode(true);
+    searchInput.replaceWith(freshSearchInput);
+
+    freshSearchInput.addEventListener("input", () => {
+        query = freshSearchInput.value;
+        limit = 4;
+        if (clearSearchBtn) {
+            clearSearchBtn.classList.toggle("hidden", query.length === 0);
+        }
+        if (query.trim() === "") {
+            updateProjects();
+        } else {
+            delayedUpdate();
+        }
+    });
+
+    clearSearchBtn?.addEventListener("click", () => {
+        freshSearchInput.value = "";
+        query = "";
+        limit = 4;
+        clearSearchBtn.classList.add("hidden");
+        freshSearchInput.focus();
+        updateProjects();
+    });
+}
+
+console.log("-----------------------------------------");
+console.log("--- 12–14. Promise, async/await и состояния формы ---");
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (success) resolve("Заявка принята!");
+            else reject(new Error("Ошибка отправки. Попробуйте снова."));
+        }, 1500);
+    });
+}
+
+// Быстрая проверка цепочки then/catch/finally (Задание 12)
+sendForm(true)
+    .then((msg) => console.log("Promise OK:", msg))
+    .catch((err) => console.log("Promise ERR:", err.message))
+    .finally(() => console.log("Promise finally (true)"));
+
+const statusEl = document.querySelector("#form-status");
+const spinnerEl = statusEl?.querySelector(".spinner");
+const statusTextEl = document.querySelector("#status-text");
+const sendBtn = document.querySelector("#send-btn");
+
+function setState(type, message = "") {
+    if (!statusEl || !statusTextEl || !sendBtn) return;
+    statusEl.classList.remove("loading", "success", "error");
+    statusEl.classList.add(type);
+    statusEl.hidden = false;
+                        if (spinnerEl) spinnerEl.hidden = type !== "loading";
+                        statusTextEl.textContent = message;
+    sendBtn.disabled = type === "loading";
+}
+
+function clearValidation() {
+    clearValidationStyles();
+}
+
+let sending = false;
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (sending) return;
+
+        const checks = [
+            validateName(),
+            validateEmail(),
+            validatePhone(),
+            validateService(),
+            validateMessage(),
+            validateAgreement()
+        ];
+        if (!checks.every(Boolean)) return;
+
+        const data = Object.fromEntries(new FormData(contactForm));
+        console.log("Payload (локально):", data);
+
+        sending = true;
+        setState("loading", "Отправляем...");
+
+        try {
+            const result = await sendForm(Math.random() > 0.3);
+            contactForm.reset();
+            clearValidation();
+            updateMessageCounter();
+            localStorage.removeItem(DRAFT_KEY);
+            setState("success", result);
+        } catch (err) {
+            setState("error", err.message);
+        } finally {
+            sending = false;
+            if (sendBtn) sendBtn.disabled = false;
         }
     });
 }
